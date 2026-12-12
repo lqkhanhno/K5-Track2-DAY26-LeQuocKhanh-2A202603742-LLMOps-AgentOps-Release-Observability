@@ -1,0 +1,4 @@
+$ python src/run.py rollback --to-version 2 --reason Restore-valid-JSON-after-truncation --ticket INC-260742
+Đã rollback: production -> v2 (release rel-8cc04232fc)
+
+Elapsed 3.950 s

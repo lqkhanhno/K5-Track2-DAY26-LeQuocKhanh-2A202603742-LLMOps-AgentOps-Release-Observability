@@ -1,0 +1,6 @@
+$ python src/run.py gate --baseline submission/reports/eval-v1-417e8368.json --candidate submission/reports/eval-short.json
+
+GATE (gate-v1): INCONCLUSIVE
+  - candidate.n = 10 < 15
+
+Elapsed 0.368 s

@@ -1,0 +1,8 @@
+$ python src/run.py diff --a release/bundles/v2.yaml --b release/bundles/v3-hotfix.yaml
+v2.yaml sha256:95a322c5853cf50f  vs  v3-hotfix.yaml sha256:1f816dbf0e18217c
+Trường pinned khác nhau: ['params']
+  params:
+    - {"temperature": 0.2, "max_tokens": 256}
+    + {"temperature": 0.2, "max_tokens": 40}
+
+Elapsed 0.327 s
