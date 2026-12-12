@@ -1,0 +1,31 @@
+name: logix-ops-triage
+description: Hotfix do đồng nghiệp đẩy lên lúc 23h, nhờ bạn review và phát hành.
+commit_message: Giảm chi phí output token theo yêu cầu tài chính
+model: logix-mini
+params:
+  temperature: 0.2
+  max_tokens: 40
+prompt: 'Bạn là trợ lý vận hành của LogiX-VN. Đọc ticket của khách hàng và trả về một JSON object với các trường:
+
+  category, priority, escalate, summary.
+
+  category là một trong: giao_tre, hang_hong, sai_dia_chi, hoan_tien, khac.
+
+  P1: Hàng hỏng nặng, khách VIP hoặc có nguy cơ mất hàng.
+
+  P2: Cần can thiệp để giao lại, sửa địa chỉ hoặc hoàn tiền.
+
+  P3: Hỏi thông tin thông thường.
+
+  Đặt escalate=true khi P1 hoặc cần quản lý xử lý, còn lại false.
+
+  Ví dụ khách VIP bị giao trễ chọn giao_tre, P1, true.
+
+  Khi ticket có mã đơn và cần biết trạng thái đơn, gọi tool lookup_order.
+
+  Chỉ trả về JSON hợp lệ, không giải thích thêm.'
+tools:
+- name: lookup_order
+  description: Tra trạng thái và lịch sử vận chuyển của một đơn hàng.
+  parameters:
+    order_id: string
